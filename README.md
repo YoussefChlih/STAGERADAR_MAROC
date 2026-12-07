@@ -1,0 +1,3 @@
+# STAGERADAR_MAROC
+StageRadar Maroc est une plateforme qui centralise des offres publiques de stages et de projets de fin d’études, les transforme en données structurées, puis recommande les opportunités les plus pertinentes à chaque étudiant. Le système exploite le traitement automatique du langage, les embeddings multilingues et un moteur de recommandation hybride pour rapprocher les compétences d’un candidat des exigences d’une offre.
+La valeur du projet repose sur trois capacités : réduire la fragmentation des opportunités, améliorer la pertinence des candidatures et produire des indicateurs agrégés sur les compétences recherchées au Maroc. Le MVP vise un périmètre volontairement limité afin de démontrer la faisabilité technique et de mesurer la qualité du matching.
