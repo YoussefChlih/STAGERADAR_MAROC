@@ -2,7 +2,7 @@ import { defineConfig, loadEnv } from "vite";
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
   for (const name of Object.keys(env))
-    if (!["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"].includes(name) && !name.startsWith("VITE_VERCEL_GIT_"))
+    if (!["VITE_SUPABASE_URL", "VITE_SUPABASE_PUBLISHABLE_KEY"].includes(name) && !name.startsWith("VITE_VERCEL_"))
       throw Error("Unexpected public environment variable: " + name);
   const { VITE_SUPABASE_URL: url, VITE_SUPABASE_PUBLISHABLE_KEY: key } = env;
   if (
