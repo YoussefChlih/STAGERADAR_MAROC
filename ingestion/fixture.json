@@ -1,0 +1,10 @@
+{
+  "title": "Fixture data analyst",
+  "city": "Rabat",
+  "field": "Informatique",
+  "skills": ["SQL", "Python", "sql"],
+  "deadline": null,
+  "source": "Fictional test fixture",
+  "source_url": "https://example.org/fixtures/1",
+  "verified_at": null
+}
