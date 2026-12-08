@@ -1,0 +1,41 @@
+{
+  "name": "stageradar_maroc",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test *.test.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test:browser": "node browser-check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YoussefChlih/STAGERADAR_MAROC.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/YoussefChlih/STAGERADAR_MAROC/issues"
+  },
+  "homepage": "https://github.com/YoussefChlih/STAGERADAR_MAROC#readme",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.65.2",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
