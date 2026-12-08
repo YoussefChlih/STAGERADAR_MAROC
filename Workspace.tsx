@@ -138,6 +138,28 @@ export function Workspace({ id }: { id?: string }) {
       lock(false);
     }
   }
+  async function downloadCv() {
+    if (!db || !id || profile?.cv_path !== id + "/cv.pdf") return;
+    lock(true);
+    report("");
+    try {
+      const pdf = data(await db.storage.from("cvs").download(profile.cv_path));
+      if (!pdf) throw new Error("Le fichier PDF est indisponible.");
+      const url = URL.createObjectURL(pdf);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "mon-cv.pdf";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      report(errorText(error));
+    } finally {
+      lock(false);
+    }
+  }
+
   async function toggle(job: string) {
     lock(true);
     report("");
@@ -259,6 +281,11 @@ export function Workspace({ id }: { id?: string }) {
                   espace privé.
                 </small>
               </label>
+            )}
+            {id && profile?.cv_path === id + "/cv.pdf" && (
+              <button type="button" disabled={busy} onClick={downloadCv}>
+                Télécharger mon CV
+              </button>
             )}
             <button disabled={busy} className="primary">
               Voir mes recommandations →
