@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
+import { importSmartRecruiters } from "./ingestion/import-smartrecruiters.mjs";
 test("Postgres grants, RLS, private CV paths and catalogue integrity", async () => {
   const db = new PGlite();
   const a = "10000000-0000-4000-8000-000000000001",
@@ -14,7 +15,7 @@ test("Postgres grants, RLS, private CV paths and catalogue integrity", async () 
  create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);
  create table storage.objects(bucket_id text,name text);alter table storage.objects enable row level security;
  grant usage on schema auth,storage to authenticated,anon; grant all on storage.objects to authenticated,anon;`);
-    for (const file of ["setup.sql", "002_review.sql"])
+    for (const file of ["setup.sql", "002_review.sql", "003_collection_dates.sql"])
       await db.exec(await readFile("supabase/" + file, "utf8"));
     const as = async (role, id = "") =>
       db.exec(
@@ -95,6 +96,29 @@ test("Postgres grants, RLS, private CV paths and catalogue integrity", async () 
     );
     await as("authenticated", b);
     assert.equal((await rows("delete from saved returning user_id")).length, 1);
+    await as("authenticated", a);
+    const candidate = {
+      title: "Stage test",
+      city: "Rabat",
+      source: "SmartRecruiters",
+      source_id: "123",
+      source_url: "https://jobs.smartrecruiters.com/Fixture/123",
+      status: "to_verify",
+      collected_at: "2026-12-08T09:00:00.000Z",
+    };
+    const first = await importSmartRecruiters(db, candidate);
+    const second = await importSmartRecruiters(db, {
+      ...candidate,
+      collected_at: "2026-12-09T09:00:00.000Z",
+    });
+    assert.equal(first.status, "inserted");
+    assert.equal(second.status, "unchanged");
+    assert.equal(second.listing.id, first.listing.id);
+    assert.equal(second.listing.verified_at, null);
+    assert.equal(second.observation.first_collected_at.toISOString(), candidate.collected_at);
+    assert.equal(second.observation.last_collected_at.toISOString(), "2026-12-09T09:00:00.000Z");
+    await as("authenticated", b);
+    assert.equal((await rows("select id from internships where source = 'SmartRecruiters'")).length, 0);
     await as("anon");
     for (const t of ["profiles", "internships", "saved"])
       await assert.rejects(db.exec("select * from " + t), /permission denied/);
