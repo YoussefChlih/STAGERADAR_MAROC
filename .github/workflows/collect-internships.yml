@@ -1,0 +1,44 @@
+name: Collect internships
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Collect and count without importing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-internships-staging
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: staging
+    env:
+      STAGERADAR_SMARTRECRUITERS_BOARDS: ${{ vars.STAGERADAR_SMARTRECRUITERS_BOARDS }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install database driver
+        if: env.DRY_RUN != 'true'
+        run: npm install --no-save --package-lock=false pg@8
+      - name: Collect approved boards
+        env:
+          STAGERADAR_DATABASE_URL: ${{ secrets.STAGERADAR_DATABASE_URL }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then
+            node ingestion/collect-scheduled.mjs --dry-run
+          else
+            node ingestion/collect-scheduled.mjs
+          fi
