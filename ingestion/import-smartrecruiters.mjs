@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { importFixture } from "./producer.mjs";
+import { importFixture, validate } from "./producer.mjs";
 
 export async function importSmartRecruiters(db, candidate) {
   const url = new URL(candidate.source_url);
@@ -19,27 +19,30 @@ export async function importSmartRecruiters(db, candidate) {
     throw new Error("Invalid collection timestamp");
   }
 
-  await db.query("begin isolation level read committed");
-  try {
-    const result = await importFixture(db, {
+  const draft = validate({
       title: candidate.title,
       city: candidate.city,
       field: "À classifier",
-      skills: [],
+      skills: candidate.skills ?? [],
       source: candidate.source,
       source_url: url.href,
-    });
+  });
+  await db.query("begin isolation level read committed");
+  try {
+    const result = await importFixture(db, draft);
     const dates = await db.query(
       `update public.internships set
          first_collected_at = least(first_collected_at, $2::timestamptz),
-         last_collected_at = greatest(last_collected_at, $2::timestamptz)
+         last_collected_at = greatest(last_collected_at, $2::timestamptz),
+         skills = case when cardinality(skills) = 0 then $3::text[] else skills end
        where id = $1
-       returning first_collected_at, last_collected_at`,
-      [result.listing.id, candidate.collected_at],
+       returning first_collected_at, last_collected_at, skills`,
+      [result.listing.id, candidate.collected_at, draft.skills],
     );
     if (dates.rows.length !== 1) throw new Error("Unable to record observation");
     await db.query("commit");
-    return { ...result, observation: dates.rows[0] };
+    const { skills, ...observation } = dates.rows[0];
+    return { ...result, listing: { ...result.listing, skills }, observation };
   } catch (error) {
     await db.query("rollback");
     throw error;
