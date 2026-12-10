@@ -41,3 +41,17 @@ date range and keeps the same listing ID. `needs-review` means the incoming
 draft fields differ from the stored listing, including fields enriched during
 review. The import commits per candidate and is safe to retry after a partial
 batch. Test with `node --test permissions.test.mjs`.
+
+## Scheduled staging collection
+
+The Collect internships workflow runs at 00:17, 06:17, 12:17 and 18:17 UTC
+from the default branch. Apply the collection-date migration in staging before
+enabling writes. In the GitHub `staging` environment, set the variable
+`STAGERADAR_SMARTRECRUITERS_BOARDS` to a comma-separated list of company
+identifiers whose reuse you have approved. Set the environment secret
+`STAGERADAR_DATABASE_URL` to the staging connection used by the importer.
+
+Start with a manual dry run to verify counts without database writes, then
+run manually with dry run disabled to verify staged drafts. The scheduled
+runs write drafts and record repeat observations. Each run reports counts
+per company and fails if any company could not be collected or imported.
