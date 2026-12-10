@@ -311,15 +311,28 @@ export function Workspace({ id }: { id?: string }) {
                   {id ? "Source vérifiée" : "Offre fictive"} · {j.city} ·{" "}
                   {j.field}
                 </small>
-                <b>{j.score} / 100</b>
+                <b>
+                  {j.score} / 100
+                  {j.skills.length === 0 && " (score partiel)"}
+                </b>
               </div>
               <h2>{j.title}</h2>
               <p>{j.reason}</p>
+              {j.skills.length === 0 && (
+                <p>
+                  Compétences requises non renseignées. Le score repose sur le
+                  poste, la ville et la filière, avec un maximum de 50 / 100.
+                </p>
+              )}
               <dl>
                 <dt>Compétences en commun</dt>
                 <dd>{j.matching.join(", ") || "Aucune identifiée"}</dd>
                 <dt>Compétences à développer</dt>
-                <dd>{j.missing.join(", ") || "Aucune indiquée"}</dd>
+                <dd>
+                  {j.skills.length === 0
+                    ? "Non renseignées dans le catalogue"
+                    : j.missing.join(", ") || "Aucune parmi les compétences requises"}
+                </dd>
                 <dt>Date limite</dt>
                 <dd>
                   {j.deadline || "Non communiquée"}{" "}

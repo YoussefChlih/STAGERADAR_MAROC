@@ -3,6 +3,28 @@ import { pathToFileURL } from 'node:url';
 const api = 'https://api.smartrecruiters.com/v1/companies/';
 const pilotCities = new Set(['rabat', 'casablanca']);
 const internshipTitle = /\b(?:stage|stagiaire|intern|internship|pfe)\b/i;
+const skillTerms = new Map([
+  ['Excel', 'excel'], ['Power BI', 'power\\s*bi'], ['SQL', 'sql'],
+  ['Python', 'python'], ['Java', 'java'], ['JavaScript', 'javascript'],
+  ['TypeScript', 'typescript'], ['React', 'react(?:\\.js)?'],
+  ['Angular', 'angular'], ['Git', 'git'], ['Docker', 'docker'],
+  ['Kubernetes', 'kubernetes'], ['Linux', 'linux'], ['Azure', 'azure'],
+  ['AWS', 'aws'], ['SAP', 'sap'], ['Tableau', 'tableau desktop|tableau software'],
+  ['Machine Learning', 'machine learning|apprentissage automatique'],
+  ['Anglais', 'anglais|english'], ['Français', 'fran[cç]ais|french'],
+]);
+
+export function extractSmartRecruitersSkills(sections) {
+  const text = [sections?.jobDescription?.text, sections?.qualifications?.text]
+    .filter(value => typeof value === 'string')
+    .join(' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;|&#160;|&#xA0;/gi, ' ')
+    .replace(/\s+/g, ' ');
+  return [...skillTerms].filter(([, term]) =>
+    new RegExp('\\b(?:' + term + ')\\b', 'i').test(text)
+  ).map(([name]) => name);
+}
 
 export async function collectSmartRecruiters(company, {
   fetcher = fetch,
@@ -49,14 +71,23 @@ export async function collectSmartRecruiters(company, {
     if (offset >= page.totalFound) break;
     if (page.content.length === 0) throw new Error('SmartRecruiters pagination ended early');
   }
+  for (const candidate of candidates.values()) {
+    const detail = await readJson(new URL(company + '/postings/' + candidate.source_id, api), fetcher, true);
+    if (!detail) {
+      candidates.delete(candidate.source_id);
+      continue;
+    }
+    candidate.skills = extractSmartRecruitersSkills(detail.jobAd?.sections);
+  }
   return [...candidates.values()];
 }
 
-async function readJson(url, fetcher) {
+async function readJson(url, fetcher, allowWithdrawn = false) {
   const response = await fetcher(url, {
     headers: { Accept: 'application/json' },
     signal: AbortSignal.timeout(15_000),
   });
+  if (allowWithdrawn && [404, 410].includes(response.status)) return null;
   if (!response.ok) throw new Error('SmartRecruiters returned HTTP ' + response.status);
   return response.json();
 }
