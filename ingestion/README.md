@@ -55,3 +55,21 @@ Start with a manual dry run to verify counts without database writes, then
 run manually with dry run disabled to verify staged drafts. The scheduled
 runs write drafts and record repeat observations. Each run reports counts
 per company and fails if any company could not be collected or imported.
+# Ranking pilot
+
+Run `node ingestion/benchmark-ranking.mjs` from the repository root (Node 24).
+Pass a JSON file path as the first argument to evaluate another fully judged
+catalogue with the same schema as `ranking-pilot.json`.
+
+The pilot freezes a small set of publicly advertised internships and distinct
+campaign subjects. Its normalized fields were prepared manually. The profiles
+are fictional and the relevance grades are preliminary judgments made from the
+advertised missions and the profiles' goals, skills, and location preferences.
+Use 0 for irrelevant, 1 for loosely relevant, 2 for relevant with a limitation,
+and 3 for strongly relevant. Every grade above 0 counts toward precision and
+recall. NDCG uses all four grades to reward ordering the strongest matches first.
+
+Use the pilot as a reproducible smoke benchmark. The number of relevant offers
+per profile limits its maximum mean Precision@5 to 10/15. To test the project's
+0.80 target, collect a broader catalogue, use independent reviewers, and compare
+rankers on the same frozen offers, profiles, and judgments.

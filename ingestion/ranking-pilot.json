@@ -1,0 +1,155 @@
+{
+  "asOf": "2026-12-13",
+  "listings": [
+    {
+      "id": "coface",
+      "title": "Stage PFE DataLab",
+      "city": "Casablanca",
+      "field": "Data",
+      "skills": [
+        "Python",
+        "Machine Learning",
+        "NLP",
+        "SQL",
+        "Docker"
+      ],
+      "source": "Coface",
+      "source_url": "https://jobs.smartrecruiters.com/Coface/744000156352470-stages-pfe-2026-2027-datalab-pre-embauche-",
+      "deadline": null
+    },
+    {
+      "id": "capgemini",
+      "title": "Data & AI Stagiaire PFE",
+      "city": "Casablanca",
+      "field": "Data",
+      "skills": [
+        "Python",
+        "SQL",
+        "scikit-learn"
+      ],
+      "source": "Capgemini",
+      "source_url": "https://careers.capgemini.com/job/Casablanca-Data-%26-AI-Stagiaire-PFE/1376600533/",
+      "deadline": null
+    },
+    {
+      "id": "inetum",
+      "title": "Stagiaire PFE Data Analyst / Reporting IT",
+      "city": "Casablanca",
+      "field": "Data",
+      "skills": [
+        "Excel",
+        "ServiceNow"
+      ],
+      "source": "Inetum",
+      "source_url": "https://jobs.smartrecruiters.com/inetum2/744000116903752",
+      "deadline": null
+    },
+    {
+      "id": "data-11",
+      "title": "Automatisation de tableaux de bord KPI",
+      "city": "Rabat",
+      "field": "Data",
+      "skills": [
+        "SQL",
+        "Python",
+        "Grafana"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://ma.indeed.com/viewjob?jk=f50b5e317e1c9a5d",
+      "deadline": null
+    },
+    {
+      "id": "ops-13",
+      "title": "Revue de code Terraform avec assistance IA",
+      "city": "Rabat",
+      "field": "Informatique",
+      "skills": [
+        "Terraform"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://ma.indeed.com/viewjob?jk=f50b5e317e1c9a5d",
+      "deadline": null
+    },
+    {
+      "id": "dev-19",
+      "title": "Modernisation d’une application Angular et .NET",
+      "city": "Casablanca",
+      "field": "Informatique",
+      "skills": [
+        "Angular",
+        ".NET"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://ma.indeed.com/viewjob?jk=f50b5e317e1c9a5d",
+      "deadline": null
+    },
+    {
+      "id": "qa-15",
+      "title": "Maintenance des tests automatisés",
+      "city": "Casablanca",
+      "field": "Informatique",
+      "skills": [
+        "Playwright"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://ma.indeed.com/viewjob?jk=f50b5e317e1c9a5d",
+      "deadline": null
+    }
+  ],
+  "queries": [
+    {
+      "id": "analytics-rabat",
+      "profile": {
+        "field": "Data",
+        "skills": "SQL, Python, Excel, Power BI",
+        "roles": "analyse de données, reporting",
+        "locations": "Rabat"
+      },
+      "relevance": {
+        "coface": 1,
+        "capgemini": 1,
+        "inetum": 2,
+        "data-11": 3,
+        "ops-13": 0,
+        "dev-19": 0,
+        "qa-15": 0
+      }
+    },
+    {
+      "id": "machine-learning-casablanca",
+      "profile": {
+        "field": "Data",
+        "skills": "Python, scikit-learn, NLP",
+        "roles": "machine learning, intelligence artificielle",
+        "locations": "Casablanca"
+      },
+      "relevance": {
+        "coface": 3,
+        "capgemini": 3,
+        "inetum": 1,
+        "data-11": 1,
+        "ops-13": 0,
+        "dev-19": 0,
+        "qa-15": 0
+      }
+    },
+    {
+      "id": "software-casablanca",
+      "profile": {
+        "field": "Informatique",
+        "skills": "Angular, .NET, Playwright",
+        "roles": "développement web, tests automatisés",
+        "locations": "Casablanca"
+      },
+      "relevance": {
+        "coface": 0,
+        "capgemini": 0,
+        "inetum": 0,
+        "data-11": 0,
+        "ops-13": 0,
+        "dev-19": 3,
+        "qa-15": 2
+      }
+    }
+  ]
+}
