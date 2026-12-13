@@ -69,7 +69,19 @@ Use 0 for irrelevant, 1 for loosely relevant, 2 for relevant with a limitation,
 and 3 for strongly relevant. Every grade above 0 counts toward precision and
 recall. NDCG uses all four grades to reward ordering the strongest matches first.
 
-Use the pilot as a reproducible smoke benchmark. The number of relevant offers
-per profile limits its maximum mean Precision@5 to 10/15. To test the project's
-0.80 target, collect a broader catalogue, use independent reviewers, and compare
-rankers on the same frozen offers, profiles, and judgments.
+The expanded pilot has 14 subjects and three profiles. Each profile has at
+least five relevant subjects. Eleven subjects come from one campaign, so use
+independently graded profiles and a broader catalogue before deployment.
+
+### Optional multilingual comparison
+
+Install the CPU dependencies with `python -m pip install -r ingestion/requirements.txt`.
+Set `PYTHON` to the interpreter path if it differs from `python`. Run
+`node ingestion/benchmark-ranking.mjs --semantic`. The first run downloads
+the pinned multilingual MiniLM checkpoint from Hugging Face. For cached runs
+set `HF_HUB_OFFLINE=1`. Text is encoded locally.
+
+The semantic ranker uses cosine similarity between roles, field and skills
+and each listing's title, field and skills. The hybrid averages cosine and
+the baseline score divided by 100. Ties preserve baseline order. Both reuse
+the baseline's eligibility rules. Only compare results on the same snapshot.
