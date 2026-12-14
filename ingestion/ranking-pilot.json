@@ -94,6 +94,101 @@
       "source": "Sofrecom",
       "source_url": "https://ma.indeed.com/viewjob?jk=f50b5e317e1c9a5d",
       "deadline": null
+    },
+    {
+      "id": "ia-03",
+      "title": "Analyse de CV pour les entretiens",
+      "city": "Rabat",
+      "field": "IA",
+      "skills": [
+        "NLP",
+        "LLM"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://www.jobs4talents.ma/jobs/import%3A23e49200-eb08-48e3-9c91-6752beb0fcd4",
+      "deadline": null
+    },
+    {
+      "id": "ia-06",
+      "title": "Agent de contrôle de fiches de prix",
+      "city": "Rabat",
+      "field": "IA",
+      "skills": [
+        "Python",
+        "SQL",
+        "Agents IA"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://www.jobs4talents.ma/jobs/import%3A23e49200-eb08-48e3-9c91-6752beb0fcd4",
+      "deadline": null
+    },
+    {
+      "id": "data-09",
+      "title": "Assistant de pilotage de la productivité télécom",
+      "city": "Rabat",
+      "field": "Data",
+      "skills": [
+        "Python",
+        "Power BI",
+        "LLM"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://www.jobs4talents.ma/jobs/import%3A23e49200-eb08-48e3-9c91-6752beb0fcd4",
+      "deadline": null
+    },
+    {
+      "id": "data-10",
+      "title": "Reporting décisionnel Microsoft BI",
+      "city": "Casablanca",
+      "field": "Data",
+      "skills": [
+        "Power BI",
+        "SSIS",
+        "SSAS",
+        "SSRS",
+        "SQL"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://www.jobs4talents.ma/jobs/import%3A23e49200-eb08-48e3-9c91-6752beb0fcd4",
+      "deadline": null
+    },
+    {
+      "id": "ops-14",
+      "title": "Pipeline de tests et documentation automatisée",
+      "city": "Rabat",
+      "field": "Informatique",
+      "skills": [
+        "CI/CD"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://www.jobs4talents.ma/jobs/import%3A23e49200-eb08-48e3-9c91-6752beb0fcd4",
+      "deadline": null
+    },
+    {
+      "id": "dev-20",
+      "title": "Console de suivi de productivité IA",
+      "city": "Rabat",
+      "field": "Informatique",
+      "skills": [
+        "Angular",
+        "Java",
+        "Spring AI"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://ma.indeed.com/viewjob?jk=f50b5e317e1c9a5d",
+      "deadline": null
+    },
+    {
+      "id": "dev-21",
+      "title": "Automatisation d’une application PHP",
+      "city": "Casablanca",
+      "field": "Informatique",
+      "skills": [
+        "PHP"
+      ],
+      "source": "Sofrecom",
+      "source_url": "https://ma.indeed.com/viewjob?jk=f50b5e317e1c9a5d",
+      "deadline": null
     }
   ],
   "queries": [
@@ -112,7 +207,14 @@
         "data-11": 3,
         "ops-13": 0,
         "dev-19": 0,
-        "qa-15": 0
+        "qa-15": 0,
+        "ia-03": 0,
+        "ia-06": 2,
+        "data-09": 3,
+        "data-10": 2,
+        "ops-14": 0,
+        "dev-20": 1,
+        "dev-21": 0
       }
     },
     {
@@ -130,7 +232,14 @@
         "data-11": 1,
         "ops-13": 0,
         "dev-19": 0,
-        "qa-15": 0
+        "qa-15": 0,
+        "ia-03": 3,
+        "ia-06": 2,
+        "data-09": 2,
+        "data-10": 0,
+        "ops-14": 0,
+        "dev-20": 0,
+        "dev-21": 0
       }
     },
     {
@@ -148,7 +257,14 @@
         "data-11": 0,
         "ops-13": 0,
         "dev-19": 3,
-        "qa-15": 2
+        "qa-15": 2,
+        "ia-03": 0,
+        "ia-06": 0,
+        "data-09": 0,
+        "data-10": 0,
+        "ops-14": 1,
+        "dev-20": 2,
+        "dev-21": 1
       }
     }
   ]
